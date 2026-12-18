@@ -1,0 +1,5 @@
+# bat/cmd-файли мають бути з CRLF: з LF cmd.exe неправильно читає кирилицю в rem
+*.cmd text eol=crlf
+*.py text eol=lf
+*.md text eol=lf
+*.png binary

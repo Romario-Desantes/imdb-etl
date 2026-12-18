@@ -1,0 +1,13 @@
+# великі файли IMDB і результати Spark у репозиторій не додаються
+imdb-data/
+imdb-results/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# службові файли
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.ipynb_checkpoints/
