@@ -14,10 +14,13 @@ RESULTS_DIR = os.environ.get("IMDB_RESULTS", "imdb-results/")
 
 def get_spark():
     # local[*] - усі ядра; shuffle.partitions зменшив з 200, бо машина одна.
+    # vectored IO у Parquet читає файл дуже великими шматками; з папки Windows,
+    # змонтованої в Docker, це падало з "Cannot allocate memory" на завданні 4
     return (SparkSession.builder
             .master("local[*]")
             .appName("imdb-etl")
             .config("spark.sql.shuffle.partitions", "64")
+            .config("spark.hadoop.parquet.hadoop.vectored.io.enabled", "false")
             .getOrCreate())
 
 
